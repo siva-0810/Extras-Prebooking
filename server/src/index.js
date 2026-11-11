@@ -1,5 +1,7 @@
 import 'dotenv/config'; import express from 'express'; import cors from 'cors'; import mongoose from 'mongoose'; import bcrypt from 'bcryptjs'; import jwt from 'jsonwebtoken'; import rateLimit from 'express-rate-limit'; import ExcelJS from 'exceljs'; import nodemailer from 'nodemailer';
-const app = express(); app.use(cors({ origin: (process.env.CLIENT_URL || 'http://localhost:5173').split(',') })); app.use(express.json()); app.use('/api/auth/login', rateLimit({ windowMs: 900000, limit: 10 }));
+const app = express(); app.use(cors({ origin: (process.env.CLIENT_URL || 'http://localhost:5173').split(',') })); app.use(express.json());app.get("/", (req, res) => {
+  res.send("Student Dinner Portal API is running!");
+}); app.use('/api/auth/login', rateLimit({ windowMs: 900000, limit: 10 }));
 const Admin = mongoose.model('Admin', new mongoose.Schema({ name: String, email: { type: String, unique: true }, passwordHash: String }));
 const Extra = new mongoose.Schema({ name: { type: String, required: true }, category: { type: String, enum: ['Veg', 'Non-Veg'] }, enabled: { type: Boolean, default: true } });
 const Menu = mongoose.model('Menu', new mongoose.Schema({ dinnerItems: [{ name: String }], extras: [Extra], published: Boolean, publishedAt: Date, closesAt: Date, durationHours: { type: Number, default: 8 }, manuallyClosed: { type: Boolean, default: false }, reportSentAt: Date }, { timestamps: true }));
