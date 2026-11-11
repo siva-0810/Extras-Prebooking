@@ -1,0 +1,3 @@
+import 'dotenv/config';import mongoose from 'mongoose';import bcrypt from 'bcryptjs';
+const A=mongoose.model('Admin',new mongoose.Schema({name:String,email:{type:String,unique:true},passwordHash:String}));
+await mongoose.connect(process.env.MONGODB_URI);const password=process.env.ADMIN_PASSWORD;if(!password||password.length<12)throw new Error('Set ADMIN_PASSWORD to at least 12 characters in .env');const email=(process.env.ADMIN_EMAIL||'extrassgirlsmess@gmail.com').toLowerCase();await A.findOneAndUpdate({email},{name:process.env.ADMIN_NAME||'Portal Admin',email,passwordHash:await bcrypt.hash(password,12)},{upsert:true});console.log('Admin account ready: '+email);await mongoose.disconnect();
