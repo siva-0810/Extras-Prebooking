@@ -228,4 +228,8 @@ setInterval(async () => {
   }
 }, 60000);
 
-await mongoose.connect(process.env.MONGODB_URI); app.listen(process.env.PORT || 5000, () => console.log('API listening on port ' + (process.env.PORT || 5000)));
+await mongoose.connect(process.env.MONGODB_URI);const PORT = process.env.PORT || 10000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`API listening on port ${PORT}`);
+});
